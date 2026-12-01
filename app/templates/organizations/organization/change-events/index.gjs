@@ -15,6 +15,7 @@ import OrganizationStatus from 'frontend-organization-portal/components/organiza
 import PageHeader from 'frontend-organization-portal/components/page-header';
 import ReportWrongData from 'frontend-organization-portal/components/report-wrong-data';
 import SecuredArea from 'frontend-organization-portal/components/secured-area';
+import { CentralWorshipServiceCodeList } from 'frontend-organization-portal/constants/classification';
 import belongsToValue from 'frontend-organization-portal/helpers/belongs-to-value';
 import dateFormat from 'frontend-organization-portal/helpers/date-format';
 import hasManyValue from 'frontend-organization-portal/helpers/has-many-value';
@@ -161,6 +162,25 @@ const ChangeEventValues = <template>
   {{else if (isOprichtingChangeEvent @changeEvent)}}
     <td>status Actief</td>
     <td></td>
+  {{else if (isErkenningAangevraagdChangeEvent @changeEvent)}}
+    <td>status In Oprichting</td>
+    <td></td>
+  {{else if (isErkenningToegekendChangeEvent @changeEvent)}}
+    <RecognitionGrantedValues @changeEvent={{@changeEvent}} />
+  {{else if (isErkenningNietToegekendChangeEvent @changeEvent)}}
+    <td>status Niet Actief</td>
+    <td>status In Oprichting</td>
+  {{else if (isWijzigingGebiedsomschrijvingChangeEvent @changeEvent)}}
+    <WerkingsgebiedChangeEventValues @result={{@result}} />
+  {{else if (isOnderSanctieregimeChangeEvent @changeEvent)}}
+    <td>status Actief</td>
+    <td>status Actief</td>
+  {{else if (isOpschortingErkenningChangeEvent @changeEvent)}}
+    <td>status Niet Actief</td>
+    <td>status Actief</td>
+  {{else if (isErkenningOpgehevenChangeEvent @changeEvent)}}
+    <td>status Niet Actief</td>
+    <td>status Actief</td>
   {{else}}
     {{! Use empty cells as a fallback in case a change event type isn't supported (yet) }}
     <td></td>
@@ -321,6 +341,30 @@ function mergerOrganizationStatus(
     : 'Niet Actief';
 }
 
+const RecognitionGrantedValues = <template>
+  {{#if (isCentralWorshipService @changeEvent)}}
+    <td>status Actief</td>
+    <td></td>
+  {{else}}
+    <td>status Actief</td>
+    <td>status In Oprichting</td>
+  {{/if}}
+</template>;
+
+/**
+ * Recognition change events only ever involve a single original organization.
+ * The relationships were loaded via the route's `include`, so they can be read
+ * synchronously with the hasManyValue/belongsToValue helpers.
+ */
+function isCentralWorshipService(changeEvent) {
+  const organization = hasManyValue(changeEvent, 'originalOrganizations')?.[0];
+  if (!organization) {
+    return false;
+  }
+  const classification = belongsToValue(organization, 'classification');
+  return CentralWorshipServiceCodeList.includes(classification?.id);
+}
+
 function isOntbondenEnVereffendChangeEvent(changeEvent) {
   return changeEvent?.type?.id === CHANGE_EVENT_TYPE.ONTBONDEN_EN_VEREFFEND;
 }
@@ -335,4 +379,32 @@ function isInOntbindingChangeEvent(changeEvent) {
 
 function isOprichtingChangeEvent(changeEvent) {
   return changeEvent?.type?.id === CHANGE_EVENT_TYPE.OPRICHTING;
+}
+
+function isErkenningAangevraagdChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.RECOGNITION_REQUESTED;
+}
+
+function isErkenningToegekendChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.RECOGNITION_GRANTED;
+}
+
+function isErkenningNietToegekendChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.RECOGNITION_NOT_GRANTED;
+}
+
+function isWijzigingGebiedsomschrijvingChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.AREA_DESCRIPTION_CHANGE;
+}
+
+function isOnderSanctieregimeChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.SANCTIONED;
+}
+
+function isOpschortingErkenningChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.SUSPENSION_OF_RECOGNITION;
+}
+
+function isErkenningOpgehevenChangeEvent(changeEvent) {
+  return changeEvent?.type?.id === CHANGE_EVENT_TYPE.RECOGNITION_LIFTED;
 }
