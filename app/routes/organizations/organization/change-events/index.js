@@ -22,6 +22,7 @@ export default class OrganizationsOrganizationChangeEventsIndexRoute extends Rou
           'status',
           'resulting-organization',
           'result-from.original-organizations',
+          'result-from.original-organizations.classification',
           'result-from.resulting-organizations',
           'resulting-legal-form',
           'original-legal-form',
