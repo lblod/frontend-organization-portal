@@ -151,36 +151,36 @@ const ChangeEventValues = <template>
     <td>Stadstitel</td>
     <td></td>
   {{else if (isOntbondenEnVereffendChangeEvent @changeEvent)}}
-    <td>status Niet Actief</td>
-    <td>status Actief</td>
+    <td>Status Niet Actief</td>
+    <td>Status Actief</td>
   {{else if (isInVereffeningChangeEvent @changeEvent)}}
-    <td>status Actief</td>
-    <td>status Actief</td>
+    <td>Status Actief</td>
+    <td>Status Actief</td>
   {{else if (isInOntbindingChangeEvent @changeEvent)}}
-    <td>status Actief</td>
-    <td>status Actief</td>
+    <td>Status Actief</td>
+    <td>Status Actief</td>
   {{else if (isOprichtingChangeEvent @changeEvent)}}
-    <td>status Actief</td>
+    <td>Status Actief</td>
     <td></td>
   {{else if (isErkenningAangevraagdChangeEvent @changeEvent)}}
-    <td>status In Oprichting</td>
+    <td>Status In Oprichting</td>
     <td></td>
   {{else if (isErkenningToegekendChangeEvent @changeEvent)}}
     <RecognitionGrantedValues @changeEvent={{@changeEvent}} />
   {{else if (isErkenningNietToegekendChangeEvent @changeEvent)}}
-    <td>status Niet Actief</td>
-    <td>status In Oprichting</td>
+    <td>Status Niet Actief</td>
+    <td>Status In Oprichting</td>
   {{else if (isWijzigingGebiedsomschrijvingChangeEvent @changeEvent)}}
     <WerkingsgebiedChangeEventValues @result={{@result}} />
   {{else if (isOnderSanctieregimeChangeEvent @changeEvent)}}
-    <td>status Actief</td>
-    <td>status Actief</td>
+    <td>Status Actief</td>
+    <td>Status Actief</td>
   {{else if (isOpschortingErkenningChangeEvent @changeEvent)}}
-    <td>status Niet Actief</td>
-    <td>status Actief</td>
+    <td>Status Niet Actief</td>
+    <td>Status Actief</td>
   {{else if (isErkenningOpgehevenChangeEvent @changeEvent)}}
-    <td>status Niet Actief</td>
-    <td>status Actief</td>
+    <td>Status Niet Actief</td>
+    <td>Status Actief</td>
   {{else}}
     {{! Use empty cells as a fallback in case a change event type isn't supported (yet) }}
     <td></td>
@@ -343,11 +343,11 @@ function mergerOrganizationStatus(
 
 const RecognitionGrantedValues = <template>
   {{#if (isCentralWorshipService @changeEvent)}}
-    <td>status Actief</td>
+    <td>Status Actief</td>
     <td></td>
   {{else}}
-    <td>status Actief</td>
-    <td>status In Oprichting</td>
+    <td>Status Actief</td>
+    <td>Status In Oprichting</td>
   {{/if}}
 </template>;
 
