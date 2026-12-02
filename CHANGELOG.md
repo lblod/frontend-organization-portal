@@ -1,3 +1,8 @@
+## 1.54.0 (2026-12-02)
+
+#### :rocket: Enhancement
+* [#775](https://github.com/lblod/frontend-organization-portal/pull/775) [OP-3986] Change events overview changes for worship services ([@NikiDeVisscher](https://github.com/NikiDeVisscher))
+
 ## 1.53.0 (2026-11-23)
 
 #### :rocket: Enhancement
