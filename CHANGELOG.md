@@ -1,3 +1,11 @@
+## 1.55.0 (2026-12-08)
+
+#### :rocket: Enhancement
+* [#764](https://github.com/lblod/frontend-organization-portal/pull/764) [OP-3971] Look up provincies through the werkingsgebied instead of the generic relations ([@bdevloed](https://github.com/bdevloed))
+
+#### Committers: 1
+- Boris De Vloed ([@bdevloed](https://github.com/bdevloed))
+
 ## 1.54.0 (2026-12-02)
 
 #### :rocket: Enhancement
