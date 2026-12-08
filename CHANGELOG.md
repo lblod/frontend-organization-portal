@@ -1,3 +1,37 @@
+## 1.54.0 (2026-12-02)
+
+#### :rocket: Enhancement
+* [#775](https://github.com/lblod/frontend-organization-portal/pull/775) [OP-3986] Change events overview changes for worship services ([@NikiDeVisscher](https://github.com/NikiDeVisscher))
+
+## 1.53.0 (2026-11-23)
+
+#### :rocket: Enhancement
+* [#773](https://github.com/lblod/frontend-organization-portal/pull/773) [OP-3963] Add more organization filters ([@Windvis](https://github.com/Windvis))
+* [#772](https://github.com/lblod/frontend-organization-portal/pull/772) [OP-3951] Change event overview page changes ([@Windvis](https://github.com/Windvis))
+
+## 1.52.0 (2026-11-18)
+
+#### :rocket: Enhancement
+* [#771](https://github.com/lblod/frontend-organization-portal/pull/771) [OP-3959] Allow empty end dates of bestuursperiode for worship services in oprichting ([@claire-lovisa](https://github.com/claire-lovisa))
+* [#768](https://github.com/lblod/frontend-organization-portal/pull/768) [RVS-30] Disable edit feature flag ([@claire-lovisa](https://github.com/claire-lovisa))
+* [#769](https://github.com/lblod/frontend-organization-portal/pull/769) [OP-3962] Relation status before the start date and duplicate relation rules ([@bdevloed](https://github.com/bdevloed))
+
+#### Committers: 2
+- Boris De Vloed ([@bdevloed](https://github.com/bdevloed))
+- Claire Lovisa ([@claire-lovisa](https://github.com/claire-lovisa))
+
+## v1.51.0 (2026-11-09)
+#### :rocket: Enhancement
+* [#766](https://github.com/lblod/frontend-organization-portal/pull/766) [OP-3950] Change event improvements ([@Windvis](https://github.com/Windvis))
+* [#762](https://github.com/lblod/frontend-organization-portal/pull/762) [OP-3940] Related organization relationship improvements ([@Windvis](https://github.com/Windvis))
+
+#### :bug: Bug Fix
+* [#765](https://github.com/lblod/frontend-organization-portal/pull/765) [OP-3973] Filter "inactive" municipalities from the werkingsgebied filter ([@Windvis](https://github.com/Windvis))
+* [#763](https://github.com/lblod/frontend-organization-portal/pull/763) [OP-3969] Don't show a confirm modal for unsaved relationships ([@Windvis](https://github.com/Windvis))
+
+#### Committers: 1
+- Sam Van Campenhout ([@Windvis](https://github.com/Windvis))
+
 ## v1.50.2 (2026-10-29)
 
 #### :bug: Bug Fix

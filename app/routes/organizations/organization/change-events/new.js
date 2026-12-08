@@ -5,15 +5,25 @@ export default class OrganizationsOrganizationChangeEventsNewRoute extends Route
   @service currentSession;
   @service router;
   @service store;
+  @service rvsOrganizationEdits;
+  @service scopeOfOperation;
 
   beforeModel() {
     if (!this.currentSession.canEdit) {
-      this.router.transitionTo('unauthorized');
+      return this.router.transitionTo('unauthorized');
+    }
+
+    if (this.rvsOrganizationEdits.isReadOnly) {
+      return this.router.transitionTo(
+        'organizations.organization.change-events',
+      );
     }
   }
 
   async model() {
     let organization = this.modelFor('organizations.organization');
+    let currentScopeLabel =
+      await this.scopeOfOperation.getScopeLabel(organization);
     let changeEvent = this.store.createRecord('change-event', {
       originalOrganizations: [organization],
     });
@@ -26,6 +36,7 @@ export default class OrganizationsOrganizationChangeEventsNewRoute extends Route
       changeEvent,
       decision,
       decisionActivity,
+      currentScopeLabel,
     };
   }
 

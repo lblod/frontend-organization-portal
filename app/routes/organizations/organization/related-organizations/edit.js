@@ -2,11 +2,13 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
 import getFiltersForRoleLabel from 'frontend-organization-portal/utils/get-filters-for-role-label';
+import { isHiddenRelation } from 'frontend-organization-portal/utils/membership-rules';
 
 export default class OrganizationsOrganizationRelatedOrganizationsEditRoute extends Route {
   @service currentSession;
   @service router;
   @service store;
+  @service rvsOrganizationEdits;
 
   queryParams = {
     page: { refreshModel: true },
@@ -15,7 +17,13 @@ export default class OrganizationsOrganizationRelatedOrganizationsEditRoute exte
 
   beforeModel() {
     if (!this.currentSession.canEdit) {
-      this.router.transitionTo('unauthorized');
+      return this.router.transitionTo('unauthorized');
+    }
+
+    if (this.rvsOrganizationEdits.isReadOnly) {
+      return this.router.transitionTo(
+        'organizations.organization.related-organizations',
+      );
     }
   }
 
@@ -63,8 +71,18 @@ export default class OrganizationsOrganizationRelatedOrganizationsEditRoute exte
         ? membership.belongsTo('organization').value()
         : membership.belongsTo('member').value();
 
+    // Hidden relations are left out here rather than by the query: the rule
+    // looks at the role and at the classifications of both organizations of a
+    // relation, see `isHiddenRelation`. They are not on the page, so they
+    // cannot be edited or removed there either.
     const sortedMemberships = memberships
-      .slice()
+      .filter(
+        (membership) =>
+          !isHiddenRelation(membership.belongsTo('role').value(), [
+            membership.belongsTo('member').value(),
+            membership.belongsTo('organization').value(),
+          ]),
+      )
       .sort((a, b) =>
         otherOrganizationOf(a).abbName.localeCompare(
           otherOrganizationOf(b).abbName,

@@ -12,6 +12,7 @@ import {
   MEMBERSHIP_ROLES_MAPPING,
 } from 'frontend-organization-portal/models/membership-role';
 import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { assert } from '@ember/debug';
 
 /**
  * Check whether the organization assignments in the given membership should be
@@ -80,6 +81,45 @@ export function allowedRolesForClassification(classificationId) {
 }
 
 /**
+ * Whether a stored relation is left out of the related-organizations pages.
+ *
+ * The generic "has a relation with" role is reserved for the classifications
+ * `allowedHasRelationWithMemberships` lists. Stored relations with that role
+ * between two organizations of other classifications are kept, because the
+ * hierarchy that other applications receive is derived from them, but they
+ * are no longer shown. A relation with an organization that may have the role
+ * stays visible, on the pages of both its organizations.
+ *
+ * A relation is only hidden when the classification of both its organizations
+ * is known. The backend does not send the classification of a representative
+ * body along with the relations it is included in, so that one may still be
+ * loading; those relations stay visible in any case.
+ *
+ * @param {MembershipRoleModel} role - the role of the relation.
+ * @param {OrganizationModel[]} organizations - the two organizations of the
+ *     relation.
+ * @returns {boolean} true if the relation must not be shown.
+ */
+export function isHiddenRelation(role, organizations) {
+  if (role?.id !== MEMBERSHIP_ROLES_MAPPING.HAS_RELATION_WITH.id) {
+    return false;
+  }
+
+  return organizations.every((organization) => {
+    const classificationId = organization?.belongsTo('classification').id();
+    return classificationId && !mayHaveRelationWithRole(classificationId);
+  });
+}
+
+function mayHaveRelationWithRole(classificationId) {
+  return allowedHasRelationWithMemberships.some(
+    (entry) =>
+      entry.organizations.includes(classificationId) ||
+      entry.members.includes(classificationId),
+  );
+}
+
+/**
  * The relationship labels a user may pick for a new relation row with an
  * organization of the given classification. Each directional label implies one
  * side of the membership for the organization being edited: `role.label`
@@ -123,7 +163,48 @@ export function allowedRoleLabelsForClassification(classificationId) {
     }
   });
 
-  return Array.from(labels).sort();
+  return sortRoleLabels(Array.from(labels));
+}
+
+/**
+ * Sort relationship labels in their display order: roles in `order`, each with
+ * its `label` before its `inverseLabel`, so every relationship is shown
+ * together with its inverse.
+ *
+ * Every label originates from `MEMBERSHIP_ROLES_MAPPING` itself — the role ids
+ * of that map drive the backend queries, and the route only passes labels the
+ * map generates — so the lookup below always finds a role.
+ *
+ * @param {string[]} labels
+ * @returns {string[]} the labels in display order.
+ */
+export function sortRoleLabels(labels) {
+  return [...labels].sort((a, b) => displayKey(a) - displayKey(b));
+}
+
+/**
+ * A strictly increasing sort key for a label: each role occupies two slots in
+ * the sequence, its `label` first and its `inverseLabel` second. Doubling the
+ * role's `order` creates that gap; without it an inverse (slot order + 1)
+ * would tie with the next role's label and the tie-breaker would then place
+ * that next label *before* the inverse.
+ */
+function displayKey(label) {
+  const role = MEMBERSHIP_ROLES.find(
+    (r) => r.label === label || r.inverseLabel === label,
+  );
+  // Cannot happen: the labels only ever come from MEMBERSHIP_ROLES_MAPPING
+  // itself, since the role ids of that map drive the backend queries. The
+  // assert keeps this loud if the invariant is ever broken.
+  assert(
+    `Unknown membership role label "${label}". The label does not belong to any role of MEMBERSHIP_ROLES_MAPPING.`,
+    role,
+  );
+  // Roles without direction have one and the same label and inverse, so show
+  // them once at their role's own slot.
+  const position =
+    role.label === role.inverseLabel ? 0 : label === role.inverseLabel ? 1 : 0;
+  return role.order * 2 + position;
 }
 
 /**
