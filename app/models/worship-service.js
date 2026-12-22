@@ -23,7 +23,10 @@ export default class WorshipServiceModel extends WorshipAdministrativeUnitModel 
   get validationSchema() {
     const defaultSchema = super.validationSchema.append({
       denomination: validateStringOptional(),
-      crossBorder: Joi.boolean(),
+      crossBorder: Joi.boolean().required().messages({
+        'any.required': 'Selecteer een optie',
+        'boolean.base': 'Selecteer een optie',
+      }),
     });
 
     // This is used by the local involvements edit page to only validate the data that can be edited there.

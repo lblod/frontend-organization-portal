@@ -20,7 +20,7 @@ module('Unit | Model | worship service', function (hooks) {
       const isValid = await model.validate();
 
       assert.false(isValid);
-      assert.strictEqual(Object.keys(model.error).length, 6);
+      assert.strictEqual(Object.keys(model.error).length, 7);
       assert.propContains(model.error, {
         legalName: { message: 'Vul de juridische naam in' },
         classification: { message: 'Selecteer een optie' },
@@ -28,7 +28,39 @@ module('Unit | Model | worship service', function (hooks) {
         scope: { message: 'Selecteer een optie' },
         legalForm: { message: 'Selecteer een optie' },
         contentThemes: { message: 'Selecteer een optie' },
+        crossBorder: { message: 'Selecteer een optie' },
       });
+    });
+
+    test('it returns no error when crossBorder is set', async function (assert) {
+      const classification = this.store().createRecord(
+        'administrative-unit-classification-code',
+        CLASSIFICATION.WORSHIP_SERVICE,
+      );
+      const recognizedWorshipType = this.store().createRecord(
+        'recognized-worship-type',
+        RECOGNIZED_WORSHIP_TYPE.ROMAN_CATHOLIC,
+      );
+      const organizationStatus = this.store().createRecord(
+        'organization-status-code',
+        ORGANIZATION_STATUS.ACTIVE,
+      );
+      const scope = this.store().createRecord('location', {
+        label: 'scope label',
+        level: 'scope level',
+      });
+      const model = this.store().createRecord('worship-service', {
+        legalName: 'Foo',
+        classification,
+        recognizedWorshipType,
+        organizationStatus,
+        scope,
+        crossBorder: false,
+      });
+
+      const isValid = await model.validate();
+
+      assert.true(isValid);
     });
 
     test(`it should return an extra error when creating a new ${CLASSIFICATION.WORSHIP_SERVICE.label} without a membership`, async function (assert) {
@@ -43,7 +75,7 @@ module('Unit | Model | worship service', function (hooks) {
       const isValid = await model.validate({ creatingNewOrganization: true });
 
       assert.false(isValid);
-      assert.strictEqual(Object.keys(model.error).length, 5);
+      assert.strictEqual(Object.keys(model.error).length, 6);
 
       assert.propContains(model.error, {
         legalName: { message: 'Vul de juridische naam in' },
@@ -51,6 +83,7 @@ module('Unit | Model | worship service', function (hooks) {
         recognizedWorshipType: { message: 'Selecteer een optie' },
         memberships: { message: 'Selecteer een optie' },
         scope: { message: 'Selecteer een optie' },
+        crossBorder: { message: 'Selecteer een optie' },
       });
     });
 
@@ -68,12 +101,13 @@ module('Unit | Model | worship service', function (hooks) {
       const isValid = await model.validate({ creatingNewOrganization: true });
 
       assert.false(isValid);
-      assert.strictEqual(Object.keys(model.error).length, 4);
+      assert.strictEqual(Object.keys(model.error).length, 5);
       assert.propContains(model.error, {
         legalName: { message: 'Vul de juridische naam in' },
         organizationStatus: { message: 'Selecteer een optie' },
         recognizedWorshipType: { message: 'Selecteer een optie' },
         scope: { message: 'Selecteer een optie' },
+        crossBorder: { message: 'Selecteer een optie' },
       });
     });
 
@@ -89,12 +123,13 @@ module('Unit | Model | worship service', function (hooks) {
       const isValid = await model.validate();
 
       assert.false(isValid);
-      assert.strictEqual(Object.keys(model.error).length, 4);
+      assert.strictEqual(Object.keys(model.error).length, 5);
       assert.propContains(model.error, {
         legalName: { message: 'Vul de juridische naam in' },
         organizationStatus: { message: 'Selecteer een optie' },
         recognizedWorshipType: { message: 'Selecteer een optie' },
         scope: { message: 'Selecteer een optie' },
+        crossBorder: { message: 'Selecteer een optie' },
       });
     });
 
@@ -112,12 +147,13 @@ module('Unit | Model | worship service', function (hooks) {
       const isValid = await model.validate({ creatingNewOrganization: true });
 
       assert.false(isValid);
-      assert.strictEqual(Object.keys(model.error).length, 4);
+      assert.strictEqual(Object.keys(model.error).length, 5);
       assert.propContains(model.error, {
         legalName: { message: 'Vul de juridische naam in' },
         organizationStatus: { message: 'Selecteer een optie' },
         recognizedWorshipType: { message: 'Selecteer een optie' },
         scope: { message: 'Selecteer een optie' },
+        crossBorder: { message: 'Selecteer een optie' },
       });
     });
 
@@ -150,6 +186,7 @@ module('Unit | Model | worship service', function (hooks) {
         organizationStatus,
         recognizedWorshipType,
         scope,
+        crossBorder: false,
         involvements: [localInvolvementA, localInvolvementB],
       });
 
