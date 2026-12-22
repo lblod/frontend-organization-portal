@@ -21,7 +21,6 @@ import AdditionalQualificationsSelect from 'frontend-organization-portal/compone
 import AuList from '@appuniversum/ember-appuniversum/components/au-list';
 import RecognizedWorshipTypeSelect from 'frontend-organization-portal/components/recognized-worship-type-select';
 import AuRadioGroup from '@appuniversum/ember-appuniversum/components/au-radio-group';
-import boolean from 'frontend-organization-portal/helpers/boolean';
 import and from 'ember-truth-helpers/helpers/and';
 import LocationMultipleSelect from 'frontend-organization-portal/components/location-multiple-select';
 import Datepicker from 'frontend-organization-portal/components/datepicker';
@@ -265,13 +264,16 @@ import ContactDataCard from 'frontend-organization-portal/components/site/contac
                         />
                       </:content>
                     </Item>
-                    <Item>
+                    <Item
+                      @required={{true}}
+                      @errorMessage={{@model.organization.error.crossBorder.message}}
+                    >
                       <:label>Grensoverschrijvend</:label>
                       <:content>
                         <AuRadioGroup
                           @alignment="inline"
                           @name="is-cross-border"
-                          @selected={{boolean @model.organization.crossBorder}}
+                          @selected={{@model.organization.crossBorder}}
                           @onChange={{fn (mut @model.organization.crossBorder)}}
                           as |Group|
                         >
